@@ -1,0 +1,138 @@
+\section{Lifting the spectral perturbation}
+
+Use $s$ from \eqref{eq:sv} as an ordinary decreasing vector, including its signed last entry. Evaluate $r,z,d,h$ at $S=\diag s$. Unless stated otherwise normalize $s_1=1$ at the point of evaluation, take $0<r\ll1$ and restrict $\alpha$ to $[1,5/4]$. In particular $s_i=1+O(r)$ for $i<n$, $rz$ is bounded, and $d=1+O(r)$. Shrink the tube so that $d>1/2$ and every sevenfold product excluding $n$ exceeds $1/2$. For general $s_1>0$ the tube condition is $0<r/s_1\ll1$. On this region define a homogeneous function of degree $p$ by
+\[
+ h_p(s)=d(\diag s)^{p-k} h(\diag s),\qquad h_p=0\text{ if }r=0.
+\]
+We distinguish differentiation on symmetric matrices (ordinary eigenvalues) from differentiation on full matrices (signed singular values).
+
+\subsection{Curvature lost in passing to signed singular values}
+
+On symmetric matrices each active branch $P=d^{p-k}P_0$ of $h_p$ at a simple spectrum has a lower Hessian nonnegative on every $vv^T$ for $r$ small. Use the ordinary product rule with $\widehat{\D}^2 P_0$ in place of $\D^2 P_0$. This only subtracts terms of the allowed kind since $d^{p-k}>0$. By \eqref{eq:h-est}, \eqref{eq:h-pos} and \eqref{eq:scale} the extra product-rule terms are bounded in modulus by $C r^{k-1} z^\ell |vv^T|_z^2$, one order smaller than the positive term. The same upper bounds \eqref{eq:h-est} hold up to a constant. Put $M_r=r^{k-2}z^\ell=O(r^{k-2-\ell})$.
+
+At simple singular values, in signed diagonal frames, for $H=uv^T$ set $w_i=u_iv_i$ and $e_{ij}=H_{ij}-H_{ji}$. For any smooth function $P$ of the ordered values write
+\[
+ L_{ij}^- =\frac{P_i-P_j}{s_i-s_j},\qquad L_{ij}^+=\frac{P_i+P_j}{s_i+s_j}.
+\]
+The second variation on the full space equals
+\begin{align}
+ Q_P(w)+\frac12\sum_{i<j}(L_{ij}^-+L_{ij}^+)e_{ij}^2,
+ \qquad Q_P(w)=\sum_{i,j}P_{ij}w_iw_j+2\sum_{i<j}L_{ij}^- w_iw_j.\label{eq:full}
+\end{align}
+Indeed frame differentiation as in \eqref{eq:xi} with the original two frames gives off-diagonal terms $\frac12 L^-_{ij}(H_{ij}+H_{ji})^2+\frac12 L^+_{ij}e_{ij}^2$; use $H_{ij}H_{ji}=w_iw_j$. The expression $Q_P(w)$ for $w\ge0$ componentwise is precisely \eqref{eq:symH} on $vv^T$ with $v_i=\sqrt{w_i}$.
+
+Apply this to the active branch $P$ above. Replace $L^-_{ij}$ throughout \eqref{eq:full} by $\widehat L^-_{ij}=L^-_{ij}-\beta_{ij}$ from its lower Hessian, including in $Q_P$. This decreases the expression by exactly $\frac12\sum_{i<j}\beta_{ij}(H_{ij}+H_{ji})^2\ge0$. The resulting $\widehat Q_P$ is nonnegative on $w\ge0$ and all its coefficients are bounded by $C M_r$: apply the symmetric lower Hessian bound to diagonal directions and to a symmetric off-diagonal pair. This step needs no upper bound on the discarded divided differences.
+
+For arbitrary $w$ apply nonnegativity of $\widehat Q_P$ to its two sign parts separately. The remaining terms have $w_iw_j<0$, where $4|w_iw_j|\le e_{ij}^2$. Also $|P_i|\le Cr M_r$. Hence on the full matrix space the active branch satisfies
+\begin{equation}\label{eq:skew-loss}
+ \D^2 P[H,H]\ge -C M_r\sum_{i<j}\left(1+\frac1{s_i+s_j}\right)e_{ij}^2.
+\end{equation}
+All denominators are positive at simple spectra. The special factor $1/(s_i+s_n)$ will be matched by the background.
+
+\subsection{Curvature available from the background}
+
+For $0<\tau\le1$ define the local expression
+\begin{equation}\label{eq:local}
+ P_p(A)=\begin{cases}
+ G_p(A)+\tau h_p(s),&s_n\ge0,\\[2pt]
+ \max\{G_p(A),\cG_p(A)+\tau h_p(s)\},&s_n<0.
+ \end{cases}
+\end{equation}
+For $|s_n|\le1/2$, the positive product excluding $n$ always has the larger modulus. Moreover $h_p\ge0$ on this strip, after shrinking the tube if necessary: for $r>0$, $rz=c-s_n\ge1/2-O(r)$ and we can use positivity at large $z$. Thus the two formulas agree throughout the strip when the continuation is used.
+
+We claim that the local expression is convex along rank-one lines within a sufficiently thin tube $r/s_1<r_0$, with $r_0$ independent of $\tau$. It suffices to check the perturbed term where it is active. If $s_n\ge0$, all the $\xi_I$ and $\sigma_I$ in \eqref{eq:G} are bounded below by a positive constant, because each pair has one product of thirteen-slot entries only. Equations \eqref{eq:scalar}--\eqref{eq:squares} and \eqref{eq:frame} give a lower bound $c\sum_{i<j}e_{ij}^2$ for the background curvature, enough for \eqref{eq:skew-loss}.
+
+Now let $s_n<0$ and assume $\cG_p+\tau h_p\ge G_p$. By the branch comparison and the bounds on $h_p$,
+\begin{equation}\label{eq:almost}
+ \xi_I\ge -C r^k z^\ell \quad\text{for every }I.
+\end{equation}
+Indeed if $x>0>y$, $x<|y|$, the difference between the selected larger branch and the continuation is at least $(1-q)(|y|^\alpha-x^\alpha)\ge c(|y|-x)$ since $x$ is bounded below here. All differences are nonnegative and their sum is at most $N\tau h_p$. For the continuation $\sigma_I$ is uniformly bounded above and below by positive constants. Only the second square of \eqref{eq:squares} needs a bound. For each fixed pair $i<j$, sum its coefficients over the sets $D$ of size $m-1$ disjoint from $i,j$. Write $D'$ for the complement of $D$ within the remaining $n-2$ indices. Then
+\begin{equation}\label{eq:pair}
+ \xi_{iD}+\xi_{jD}=(s_i+s_j)(s_D+s_{D'}).
+\end{equation}
+If $j=n$, the right side is at least $c(s_i+s_n)$. After \eqref{eq:frame} this gives $c e_{in}^2/(s_i+s_n)$.
+
+For $i<j<n$ we assert the uniform bound
+\begin{equation}\label{eq:linear}
+ \sum_D(\xi_{iD}+\xi_{jD})\ge c r.
+\end{equation}
+Here is a quantitative exchange argument. The first thirteen entries are at least $1/2$. Put $\delta_s=s_1-s_{13}\ge2r$. We can find a $7$-subset $I$ of these thirteen indices containing exactly one of $i,j$, with $a\in I$, $b\notin I$ among the thirteen and $s_a-s_b\ge\delta_s/2$. If $s_i\ge(s_1+s_{13})/2$, include $i$ and omit $j,13$, taking $a=i,b=13$. Otherwise include $1,j$ and omit $i$, taking $a=1,b=i$. Either prescription can be filled to size seven. For $I'$ obtained by swapping $a$ for $b$,
+\[
+ \xi_I-\xi_{I'}=(s_a-s_b)\big(s_{I\setminus\{a\}}-s_{I^c\setminus\{b\}}\big)\ge \delta_s/128,
+\]
+since the first product has six factors and the second includes the negative last entry. Thus one summand in the expanded sum is at least $r/64-Cr^k z^\ell$, and all other summands are at least $-Cr^k z^\ell$. This proves \eqref{eq:linear}, as $r^kz^\ell=o(r)$.
+
+By \eqref{eq:almost} the sum in \eqref{eq:linear} still dominates $c r$ after weighting its summands by $\sigma_{iD}+\sigma_{jD}$: their negative parts total $o(r)$. Thus the background curvature where the continuation is active is bounded below by
+\[
+ c r\sum_{i<j<n}e_{ij}^2+c\sum_{i<n}\frac{e_{in}^2}{s_i+s_n}.
+\]
+Since $M_r=o(r)$, \eqref{eq:skew-loss} proves the claim on the perturbed branch. The unperturbed $G_p$ is rank-one convex independently of activity. The argument at branch changes is given below.
+
+\subsection{Gluing and rank-one convexity}\label{sec:glue}
+
+Fix $0<r_0<1/8$ small enough for all these estimates. At $p=m$, on the compact set $s_1=1$, $r\ge r_0/2$, $B_m>G_m$. Choose $\eta>0$ sufficiently small that $E_m>G_m$ there as well. Next choose $0<\tau\le1$ sufficiently small that $E_m>P_m$ on $r_0/2\le r\le r_0$: the perturbation there is bounded, and $\cG_m\le G_m$ when used. Both strict comparisons persist for $p>m$ sufficiently close to $m$ by continuity. Define $f_p(0)=0$ and otherwise
+\begin{equation}\label{eq:f}
+ f_p(A)=\begin{cases}
+  \max\{P_p(A),E_p(A)\},&r/s_1<r_0,\\
+  E_p(A),&r/s_1\ge r_0.
+ \end{cases}
+\end{equation}
+The definitions coincide on an overlap. The result is continuous, positively homogeneous of degree $p$ and depends only on the signed singular values. As $n=14$ is even, $-I\in\SO(n)$, so the real homogeneity in the question follows too.
+
+For all sufficiently close $p>m$, the exterior branch has nonnegative rank-one curvature wherever active at simple spectra. Otherwise normalize $s_1=1$ and take a sequence $p\downarrow m$. Lemma~\ref{lem:outer} forces convergence along a subsequence to $(1,\ldots,1,v)$ with $v>-1$. This lies inside the tube. There $E_m<G_m=P_m$ since $h$ vanishes on $\cU$ and the continuation agrees on the segment. This contradicts activity by continuity.
+
+To justify passing from the active-branch checks to convexity, first work on a generic line of rank-one direction. The local formulas are maxima of $C^2$ branches: at $x=y$ the scalar formula is $C^2$, at $x=-y$ use either active branch as a lower support, and no pair is $(0,0)$ on the simple locus. Also $\Psi>0$ there, since at most one singular value vanishes and otherwise simultaneous cancellation would require equal singular moduli. At every point there is thus a twice differentiable lower support along the line, touching there, with nonnegative second derivative there.
+
+Indeed, this condition on any continuous function $g$ implies convexity. If $g$ exceeds a chord $L$ on $[a,b]$, then $g(t)-L(t)+\epsilon(t-a)(t-b)$ has a positive interior maximum for small $\epsilon>0$. Substituting the touching lower support at this maximizer gives a local maximum with strictly positive second derivative, a contradiction. Finally approximate arbitrary lines by generic translates as explained in Section~1. This proves rank-one convexity of \eqref{eq:f}.
+
+\section{From a strict test at the identity to zero boundary values}
+
+On the entire segment in \eqref{eq:segment}, $P_p=G_p$ because $h_p$ vanishes there and the continuation agrees. With $w=(1+v)/2$ we have
+\[
+ E_p-G_p=\eta\big[-(\alpha-1)-\alpha w+w^\alpha/4\big]<0 \quad(p>m).
+\]
+In particular the endpoint values are exact:
+\begin{equation}\label{eq:ends}
+ f_p(I)=1,\qquad f_p(J)=1-\alpha.
+\end{equation}
+This example lies outside the class depending only on operator norm and determinant in \cite[Theorem 4.2]{GK}. Indeed $\diag(1,0,\ldots,0)$ has $r=1/8$ and $\Psi=0$, so its value is $(1-\eta)(1-q)-2\eta(\alpha-1)<1-q$, whereas the point $v=0$ on the segment has the same operator norm and determinant and value $1-q$.
+
+The strict gap at $I$ persists in a fixed neighborhood for $p\downarrow m$. For the $\varphi$ of Proposition~\ref{prop:seed} and sufficiently small fixed $\delta>0$, $I+\delta\D^2\varphi$ stays positive definite in this neighborhood. The limit at $p=m$ of
+\begin{equation}\label{eq:strict}
+ \int_{\R^n}\big[f_p(I+\delta\D^2\varphi)-1\big]\dd x
+\end{equation}
+is
+\[
+ \tau\delta^k\int_{\R^n} d(I+\delta\D^2\varphi)^{m-k} h(\D^2\varphi)\dd x.
+\]
+Here $d$ at $r=0$ is defined by continuity as $\lambda_1$. We used homogeneity and scalar translation invariance of $h$. The integral of $G_m-1$ vanishes: on these symmetric positive definite matrices it is the normalized sum of principal minors minus its constant term. Expanding about $I$ leaves minors of $\D(\nabla\varphi)$ of positive orders, each a divergence of a compactly supported vector field by expansion in one row and cancellation of mixed derivatives. The weight $d^{m-k}$ tends uniformly to one as $\delta\to0$. By \eqref{eq:h-neg} fix $\delta$ making this limit strictly negative. Continuity on the compact range over the support of $\varphi$ now gives strict negativity of \eqref{eq:strict} for all $p>m$ sufficiently close to $m$.
+
+\begin{lemma}[Transfer to the cube]\label{lem:transfer}
+Let $F$ on $14$ by $14$ matrices be continuous and positively $p$-homogeneous, $p>7$, with $F(I)=1$ and $F(J_e)=1-p/7$ for all $J_e=I-2ee^T$, $|e|=1$. Suppose $v\in C_c^1(\R^{14};\R^{14})$ satisfies
+\[
+  \int_{\R^{14}}[F(I+\D v)-1]\dd x<0.
+\]
+Then there is a Lipschitz $u$ supported in the open unit cube with $\int_{[0,1]^{14}} F(\D u)\dd x<0$.
+\end{lemma}
+\begin{proof}
+Take $a>0$ large enough that $w(x)=v(ax)/a$ has support inside the unit ball. This multiplies the preceding integral by $a^{-14}$. For $R\ge1$ put
+\[
+ b_R(x)=\begin{cases}x/R^2,&|x|\le R,\\ x/|x|^2,&|x|>R.\end{cases}
+\]
+These maps are Lipschitz: the formulas agree on the sphere, have bounded derivatives on each side and a segment crosses the sphere at most twice. The exterior derivative is $|x|^{-2}J_{x/|x|}$. Thus with $n=14$ we have absolute integrability and
+\[
+ \int_{\R^n} F(\D b_1)\dd x= |B_1|\left[1+\frac{n(1-p/7)}{2p-n}\right]=0.
+\]
+Set $u_R=b_1-b_R+w$ for $R>1$. This is zero outside the ball of radius $R$. As $R\to\infty$ its derivative tends almost everywhere to $\D b_1+\D w$. Inside the unit ball the derivatives are uniformly bounded. For $1<|x|<R$ we have
+\[
+ \D u_R=|x|^{-2}\left[J_{x/|x|}-(|x|/R)^2I\right],
+\]
+so $|F(\D u_R)|\le C|x|^{-2p}$ there. Dominated convergence gives
+\[
+ \lim_{R\to\infty}\int_{\R^n} F(\D u_R)\dd x=
+ \int_{\R^n} F(\D b_1)\dd x+a^{-n}\int_{\R^n}[F(I+\D v)-1]\dd x<0.
+\]
+Choose a finite $R$ with negative integral. With $x_0$ the center of the cube take $u(x)=u_R(4R(x-x_0))/(4R)$. Its support lies in the closed ball of radius $1/4$ about $x_0$, and the integral is multiplied by $(4R)^{-n}>0$.
+\end{proof}
+
+Apply Lemma~\ref{lem:transfer} with $F=f_p$ and $v=\delta\nabla\varphi$. All $J_e$ have the signed singular values of $J$. Thus \eqref{eq:ends} and the strict sign in \eqref{eq:strict} give the hypotheses. This proves Theorem~\ref{thm:main}.

@@ -1,0 +1,65 @@
+\section{Guide to the Lean proof}\label{sec:lean}
+
+Start with \texttt{matrix\_counterexample} in \texttt{Checks/Statement.lean}. Its statement uses only Lean and Mathlib objects. It quantifies over all matrix lines of rank-one direction, all real scalars and two independent members of $\SO(14)$. The witness is Lipschitz on the closed cube and vanishes on every face. The integrand of the cube integral is integrable and the integral is strictly negative. The derivative within the cube equals the ordinary derivative in the interior, and the boundary is null.
+
+In the namespace \texttt{CasseseChecks}, \texttt{Question.lean} defines \texttt{Claim} at fixed $d,p$ and \texttt{Conjecture} with the universal quantifiers. The theorem \texttt{claim\_odd\_or\_low} proves the positive cases of Lemma~\ref{lem:threshold}. In \texttt{Refutation.lean}, \texttt{counterexamples} gives the continuous witness \texttt{candidate} on endomorphisms for every sufficiently large $\ell$, with coefficients chosen before $p$. The theorem \texttt{failure\_interval} gives $\exists\eps>0\ \forall p\in(7,7+\eps),\ \neg\texttt{Claim}\ 14\ p$, and \texttt{refutation} gives $\neg\texttt{Conjecture}$. Neither takes an argument.
+
+The proof combines \texttt{negative\_tests} with the curvature of the \emph{same} profile. In particular, \texttt{seed\_input} proves the premise of \texttt{curvature\_of\_seed}. The formal proof uses some different intermediate estimates from Sections~\ref{sec:tied} and~\ref{sec:extension}. We record the precise interface and the main differences below.
+
+\paragraph{The estimate proved by \texttt{seed\_input}.}
+For each integer $\ell\ge100$ there are $D_0\ge0$, $C_0\in\R$, $C_1\ge0$, $C>0$, $\rho>0$ with the following property. Take
+\[
+ 1=s_1>s_2>\cdots>s_{13}>|s_{14}|,\qquad r<\rho,\qquad
+ \Delta=s_1-s_{13},\quad X=s_1-s_{14}.
+\]
+Set $\theta_i=1$ for $i<14$ and $\theta_{14}=\Delta/X$. The function $h$ of \eqref{eq:h}, viewed as a scalar function of the ordered entries, has a $C^2$ lower support $g$ near $s$ with $g(s)=h(s)$ and a number $0\le A\le\Delta^2$ satisfying
+\begin{align*}
+ |g|&\le CA\Delta^2, & |g_i|&\le CA\Delta\theta_i,\\
+ g_{ij}&\le CA\quad(i\ne j), & L^-_{ij}&=\frac{g_i-g_j}{s_i-s_j}\ge -CA\quad(i\ne j),\\
+ \sum_{i,j}(g_{ij}+L^-_{ij})w_iw_j&\ge A\Big(\sum_i\theta_i w_i\Big)^2
+   &&\text{for every }w\in[0,\infty)^{14}.
+\end{align*}
+Evaluate at $s$ and set $L^-_{ii}=0$. These are the bounds in \texttt{Seed.Control}, before multiplication by $d^{p-k}$. They involve only nonnegative directions in the scalar variables. The lower bound $100$ on $\ell$ is for this estimate; the sign in \eqref{eq:concentration} has a separate, nonnumerical threshold.
+
+\paragraph{Frozen coordinates.}
+At $s$ freeze $r,c$ and $\omega=1/z$. Put $b_i=1$ for $i<14$, $b_{14}=\omega$, $x_i=b_i(s_i-c)/r$ and $B_*=r^k z^\ell$. Thus $x_{14}=-1$. The compact set \texttt{Box} includes $\omega=0$, with the ordering $x_i b_j-x_j b_i\ge0$ for $i<j$. In \texttt{Model.lean} a normalized support $P$ gives $g(y)=B_*P((b_i(y_i-c)/r)_i)$. Write
+\[
+ Q_{ij}=\frac{b_iP_i-b_jP_j}{x_i b_j-x_j b_i}\quad (i\ne j),\qquad Q_{ii}=0,\qquad
+ \mathcal T(P,w)=\D^2P(x)[w,w]+\sum_{i,j}Q_{ij}w_iw_j.
+\]
+At a simple site the proof bounds $|P|,|P_i|,|P_{ij}|,-Q_{ij}$ by one constant and bounds $\mathcal T(P,w)$ below by $\nu>0$ on the simplex $w\ge0$, $\sum w_i=1$, uniformly in the site. Both $P_{ij}$ and $Q_{ij}$ acquire the same factor $B_*b_i b_j/r^2$ on returning to the original variables. Since $2r\le\Delta\le8r$, $rz\le X\le rz+8r$, we have $\theta_i\le8b_i$ and $b_i\le9\theta_i$. Also $B_*=(r^{13}(c-s_{14}))^\ell\le r^4$ since $r\le1/2$ and $c-s_{14}\le2$. Thus \texttt{Model.control} gives the stated estimates with $A=\min(\nu,1)B_*/(64r^2)$. The proof works on the full normalized simple chamber.
+
+\paragraph{The raw term.}
+For the root in $F_0$, \texttt{Core.root\_support} uses the supporting linear functional of the $12$-norm on the squared coordinates. With $R=(3^{-12}+\sum_{i\in B}x_i^{24})^{1/12}$ this gives
+\[
+ \frac{3^{-12}r_y^2+\sum_{i\in B} x_i^{22}(y_i-c_y)^2}{R^{11}}
+ \le \left(3^{-12}r_y^{24}+\sum_{i\in B}(y_i-c_y)^{24}\right)^{1/12}
+\]
+in normalized variables, with equality at $y=x$. Here $r_y,c_y$ use the labelled groups of $y$. This leaves a smooth polynomial in the varied entries after clearing the remaining denominators.
+
+The lower table for $Q_{ij}$ off the diagonal uses $2D_0$ within either tied group, zero within $B$, $-0.002(1-\omega)^{\ell-1}$ between $B$ and the last slot, and $-K$ on all other pairs. The proof of \texttt{Core.collision} establishes the strict jumps of \eqref{eq:collisions} in the compact coordinates. Hence one can choose $K$ on the tied set before choosing $D_0$: the penalty gradient vanishes there. The free-slot estimate and the block variance give a strictly positive lower form there for large $D_0$. Compactness extends both the table comparison and the positive bound to a neighborhood, measured by $W_*/B_*$ (\texttt{Core.model}).
+
+\paragraph{Gap terms without derivatives of an optimizer.}
+Fix an interior maximizer $t_*$ of the absolute product of $b_i t-x_i$ in a normalized gap. Write $P_*=\prod_i(b_i t_*-x_i)$ and $c_i=\prod_{j\ne i}(b_j t_*-x_j)$. Stationarity gives $\sum b_i c_i=0$. Set
+\[
+ E=\sum_i(b_i c_i)^2,\qquad U(w)=\sum_i b_i c_i^2 w_i,\qquad V(w)=\sum_i c_i w_i.
+\]
+The trial abscissa $t_*+U(y-x)/(1+E)$ remains in the moving gap locally. Raising the signed product there to $\ell$ gives a lower support $P$, choosing the sign at contact. The damping by $1+E$ keeps all trial derivatives bounded even as a gap closes. Differentiation with $a=U(w)/(1+E)$ gives
+\begin{align*}
+ Q_{ij}&=-\ell |P_*|^{\ell-2}c_i c_j\quad(i\ne j),\\
+ \D^2P(x)[w,w]&=\ell |P_*|^{\ell-2}\left[\ell V(w)^2-\sum_i c_i^2(b_i a-w_i)^2\right],\\
+ \mathcal T(P,w)&\ge\ell |P_*|^{\ell-2}\left[(\ell-1)V(w)^2+\frac{U(w)^2}{1+E}\right].
+\end{align*}
+The last inequality discards $\ell|P_*|^{\ell-2}a^2$. If $P_*\ne0$ and $U(w)=0$ on the simplex, necessarily $w_{14}=1$ and $V(w)=c_{14}\ne0$, even at $\omega=0$. This gives the two-square estimate used by \texttt{Wall.model} and strict uniform curvature whenever $W_*/B_*$ is bounded below by a positive constant.
+
+\paragraph{Selection and lift.}
+For $-Z$, \texttt{Cost.model} freezes the strictly inactive terms at zero and uses the full even powers on the others. This majorizes $Z$ locally before negation. In normalized units the factor $\omega^\ell$ pays for two last-slot derivatives. Now \texttt{Seed.seed\_model} chooses $C_0$ to restrict activity of the raw term. The uniform lower bound for $(H_0+Z)/B_*$ then separates activity of the other branch from $W_*/B_*=0$, so $C_1$ can absorb the loss from $-Z$.
+
+After multiplication by $d^{p-k}$, \texttt{Jet.lower\_bound} implements the sign split of Section~4 directly in \eqref{eq:full}. It gives the lower bound $\frac12\sum_{i<j}(\min\{L^-_{ij},-P_{ij}\}+L^+_{ij})e_{ij}^2$. Thus only an upper bound for $P_{ij}$ and a lower bound for $L^-_{ij}$ are needed in addition to the slope estimates and nonnegativity on the orthant. No upper bound on a diverging positive divided difference enters the proof.
+
+\paragraph{Matching the formulas.}
+Indices in Lean start at zero. In \texttt{Cubic.lean} the diagonal of $X$ is $(2a,-a+\sqrt3 b,-a-\sqrt3 b)/\sqrt6$, and entries $(23,31,12)$ are three quaternions divided by $\sqrt2$, in that order. Expansion of $\sqrt6\operatorname{Re}\tr X^3$ gives \texttt{cubic}; the mixed term is $3\sqrt3$ times the real part of the ordered product. The proof of the spectrum in Lean uses identities of this polynomial directly.
+
+In \texttt{Raw.lean}, \texttt{spread} is $r$, \texttt{extra} is $rt$, \texttt{scatter} is $r^2W$ and \texttt{moment} of order $j$ is $r^j\sum u_i^j$. Clearing the denominators in $H_0$ gives \texttt{raw}. In \texttt{Walls.lean}, taking the absolute determinant along the closed gap is equivalent to the sign $(-1)^j$ for the one-based gap $j$. In \texttt{Scale.lean}, \texttt{offset} is $Z$. Thus \texttt{Seed.h} is precisely \eqref{eq:h} on the chamber.
+
+The formal proof chooses $r_0<1/800$, $\tau=\eta$ sufficiently small, then takes $p$ sufficiently close to $7$ in $(7,8)$. One can impose $\tau=\eta$ in Section~\ref{sec:glue}: at $\eta=\tau=0$ the exterior comparison is already strict on the compact overlap. In \texttt{Profile.lean} the spectrum is divided by its maximum modulus. The floors $1/2$ on $d$ and $1/128$ on the continued product are inactive where they are used in the tube. The two linear interpolations only mix equal values in their transition regions by the strip comparison in \eqref{eq:local} and the overlap comparison in \eqref{eq:f}. This defines the formulas continuously even for untuned parameters, without changing the integrand used in the proof.

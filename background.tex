@@ -1,0 +1,111 @@
+\section{Background functions on full matrices}\label{sec:background}
+
+Write $\alpha=p/m$, $q=p/n=\alpha/2$. We use $1<\alpha<2$ and also the limit $\alpha=1$. Let $\cI$ consist of all $m$-element subsets of $\{1,\ldots,n\}$ and $N=\binom{n}{m}$. Write $s_I=\prod_{i\in I}s_i$, $I^c$ for the complement and $\xi_I=s_I+s_{I^c}$. For $|x|\ge |y|$ put
+\[
+ b(x,y)=(1-q)|x|^\alpha+qxy|x|^{\alpha-2},
+\]
+with value zero at $(0,0)$. Use the same formula also without the size restriction when $x\ne0$, referring to it then as an individual branch. Define
+\begin{equation}\label{eq:G}
+ G_p(A)=\frac1N\sum_{I\in\cI} b(x_I,y_I),\qquad
+ \{x_I,y_I\}=\{s_I,s_{I^c}\},\quad |x_I|\ge|y_I|.
+\end{equation}
+This complementary-product average is continuous, including at a tied pair. At $p=m$ it equals $\frac1{2N}\sum_I |\xi_I|$. Thus on symmetric positive definite matrices $G_m$ is the sum of all principal minors of order $m$, divided by $N$. For $|v|\le1$,
+\begin{equation}\label{eq:segment}
+ G_p(\diag(1,\ldots,1,v))=1-q+qv.
+\end{equation}
+
+\subsection{An exact second variation}
+At simple singular moduli work in the two oriented frames, so $A=\diag s$. Consider $A+\tau H$, $H$ rank one. Write $U(\tau)\diag(s(\tau))V(\tau)^T$ for its local smooth signed decomposition starting with $U=V=I$. Indeed the first $n-1$ right singular vectors can be chosen smoothly using the simple positive eigenvalues of the Gram matrix, giving the corresponding left vectors by division by $s_i$. Complete both frames by orientation. This works also for $s_n=0$.
+
+Use $K,L$ for the skew derivatives of the two frames on the exterior power $\Lambda^m\R^n$. The entries of $\Lambda^m(A+\tau H)$ are affine in $\tau$ by multilinearity: any term with two columns of $H$ vanishes. In the induced frames the diagonal consists of $s_I(\tau)$. Conjugating by the Hodge star gives another affine matrix, in the same frames with complementary diagonal: the star commutes with both oriented frames and sends the unit wedge indexed by $I$ to that indexed by $I^c$ up to sign. Differentiating the diagonal entries of their sum twice gives
+\begin{equation}\label{eq:xi}
+ \xi_I''=\sum_{J\ne I}\big((K_{IJ}^2+L_{IJ}^2)\xi_I-2K_{IJ}L_{IJ}\xi_J\big).
+\end{equation}
+Indeed the first frame derivatives have zero diagonal, and the diagonal of the second derivative of an orthogonal frame is minus the row sum of squares of its first derivative. For $I=iD$, $J=jD$ differing by one index, where $iD$ means $\{i\}\cup D$, we have
+\begin{equation}\label{eq:frame}
+ (K_{IJ}-L_{IJ})^2=\frac{(H_{ij}-H_{ji})^2}{(s_i+s_j)^2}.
+\end{equation}
+This follows by differentiating $U\diag(s)V^T$: the exterior generators take the corresponding frame entries with the same wedge-order sign. For more than one replacement both generators have zero entry.
+
+For either choice $(x,y)$ of a fixed complementary pair along the curve, $xy=\det(A+\tau H)$ is affine. Consequently
+\begin{align}
+ (b(x,y))'' &= q(\alpha-1)(2-\alpha)|x|^{\alpha-3}(|x|-\operatorname{sgn}(x)y)(x')^2
+              +\sigma(x)(x+y)'',\label{eq:scalar}\\
+ \sigma(x)&=q(2-\alpha)\operatorname{sgn}(x)|x|^{\alpha-1}.\notag
+\end{align}
+In fact $b_{xy}=q(\alpha-1)|x|^{\alpha-2}$, $b_{yy}=0$ and $b_x-b_{xy}y=b_y-b_{xy}x=\sigma(x)$. Thus the mixed term and the remaining two first-derivative terms sum to $b_{xy}(xy)''=0$.
+
+Write $\sigma_I=\sigma(x_I)$. By \eqref{eq:xi} the sum of the last terms in \eqref{eq:scalar} is
+\begin{equation}\label{eq:squares}
+ \frac12\sum_{I<J}\left[
+ (\sigma_I-\sigma_J)(\xi_I-\xi_J)(K_{IJ}+L_{IJ})^2+
+ (\sigma_I+\sigma_J)(\xi_I+\xi_J)(K_{IJ}-L_{IJ})^2\right]
+\end{equation}
+in any ordering of $\cI$. For \eqref{eq:G}, $\sigma_I$ is an odd nondecreasing function of $\xi_I$ away from zero at fixed determinant. Indeed $x$ on the larger branch has the sign of $x+y$, and $|x+y|=|x|+\det(A)/|x|$ increases for $|x|\ge\sqrt{|\det A|}$. At $\xi_I=0$ either of the two opposite limiting values can be used: the products in \eqref{eq:squares} remain nonnegative. All terms in \eqref{eq:scalar} other than the frame terms are nonnegative too.
+
+At a switch $x=y\ne0$ the two branches agree to second order: $b_x=b_y$ and $b_{xx}=b_{yy}=0$ there. At $x=-y\ne0$ the larger-modulus rule selects the maximum of the two branches: writing $x>0$, $y<0$, the difference $b(x,y)-b(y,x)$ has the sign of $x+y$, since
+\[
+ (1-q)(x^\alpha-|y|^\alpha)+q x|y|\big(|y|^{\alpha-2}-x^{\alpha-2}\big)
+\]
+does. At $s_n=0$ and simple spectrum the nonzero choice of $x$ is locally fixed. Thus on a generic line, at every point $G_p$ has a twice differentiable lower support with nonnegative second derivative at contact. For a negative switch, freeze an active branch; at positive switches the function itself is $C^2$. This suffices for rank-one convexity by the elementary argument in Section~\ref{sec:glue}.
+
+\subsection{Continuing the positive products}
+
+In the region $s_n\le0$, $s_{13}>0$ define $\cG_p$ by always taking $x_I$ to be the product \emph{excluding} the last index, whether or not it is larger in modulus. The formula continues through $s_n=0$. In this region $\cG_p\le G_p$ and the first term of \eqref{eq:scalar} remains nonnegative. The first square in \eqref{eq:squares} still has nonnegative coefficient since $x\mapsto x+\det(A)/x$ is increasing for $x>0$ when $\det(A)\le0$. The second square needs special attention if a complementary sum is negative. We deal with it in the lift.
+
+\subsection{The exterior function}
+
+For $s_1>0$ write
+\begin{align}
+ B_p(A)&=(1-q)s_1^p+q(\det A)s_1^{p-n},\notag\\
+ \Psi(A)&=\left(\frac1{4N}\sum_{I\in\cI}\xi_I^2\right)^{1/2},\notag\\
+ E_p(A)&=(1-\eta)B_p(A)-2\eta(\alpha-1)s_1^p+\tfrac\eta4\Psi(A)^\alpha,
+ \qquad 0<\eta<1/2 .\label{eq:outer}
+\end{align}
+All three take value zero at zero. $B_p$ is the operator-norm Burkholder function with the indicated choice of orientation, cf.\ \cite{GK}. The perturbation of its coefficients in $E_p$ is needed to stay below \eqref{eq:segment} at both ends. We only need convexity where $E_p$ is active.
+
+Normalize $s_1=1$ for all curvature comparisons. At $p=m$, $B_m\ge G_m$, strictly if $s_{13}<1$. In fact $|x+y|\le 1+xy$ for $|x|,|y|\le1$, with equality just when one modulus is one. If at least two moduli are below one we can split them between the two products. On the segment \eqref{eq:segment}, $B_m=G_m=\Psi=(1+v)/2$. Thus $E_m<G_m$ there except at $v=-1$.
+
+\begin{lemma}\label{lem:outer}
+Fix $\eta$ as above. Suppose $p\downarrow m$, simple spectra, $s_1=1$, and there is a rank-one direction of negative second variation of $E_p$ at each point. Then $s_{13}\to1$, and no subsequence can tend to $(1,\ldots,1,-1)$.
+\end{lemma}
+\begin{proof}
+Set $l=n-p$, $a_0=(1-\eta)(1-q)-2\eta(\alpha-1)$, $b_0=(1-\eta)q$ and $P=p a_0$, $Q=l b_0$. Thus $Q-P=2p\eta(\alpha-1)$ and $P,Q$ tend to the same positive number. Write $D=\det A$, $D_i=\prod_{j\ne i}s_j$, $H=uv^T$, $w_i=u_i v_i$. The second derivative of $a_0s_1^p+b_0D s_1^{-l}$ is
+\begin{align}
+ &[(p-1)P+(l-1)QD]w_1^2 \notag\\
+ &\quad +\sum_{i=2}^n\frac{(P-QD)((u_i v_1)^2+(u_1v_i)^2)+2(Ps_i-QD_i)w_1w_i}{1-s_i^2}.\label{eq:outerH}
+\end{align}
+Indeed $D'=\sum D_i w_i$, $D''=0$, $s_1'=w_1$, and differentiating the largest eigenvalue of $(A+\tau H)^T(A+\tau H)$ gives $s_1''=\sum_{i>1}[(u_i v_1)^2+(u_1v_i)^2+2s_i w_1w_i]/(1-s_i^2)$. This yields \eqref{eq:outerH} by the product rule. If $Q |D_i|\le P$ for all $i>1$, the expression is nonnegative: $P-QD\pm(Ps_i-QD_i)=(1\pm s_i)(P\mp QD_i)$, and $p\ge l>1$ controls the first term.
+
+For the last summand of \eqref{eq:outer} use the identity
+\begin{equation}\label{eq:gram}
+ \Psi(A)^2=\frac{\det A}{2}+\frac1{2N}\sum_{I,K\in\cI}\det(A_{I,K})^2 .
+\end{equation}
+Indeed the cross term in each $\xi_I^2$ is $2\det A$. The sum of $s_I^2$ is the sum of the principal $m$-minors of $A^TA$, hence the sum of squares in \eqref{eq:gram} by Cauchy--Binet. Along a rank-one line we get a nonnegative quadratic
+\[
+ \Psi(A+tH)^2=c+bt+at^2,\qquad
+ a=\frac1{2N}\sum_{I,K\in\cI}\left(\left.\frac{\dd}{\dd t}\det((A+tH)_{I,K})\right|_{t=0}\right)^2,
+\]
+because the minors and the determinant are affine. In particular $b^2\le4ac$. Where $c>0$, differentiation gives
+\begin{equation}\label{eq:psicurv}
+ \left.\frac{\dd^2}{\dd t^2}\Psi(A+tH)^\alpha\right|_{t=0}
+ =\alpha a c^{\alpha/2-1}-\frac{\alpha(2-\alpha)}4 b^2c^{\alpha/2-2}
+ \ge \alpha(\alpha-1)\Psi(A)^{\alpha-2}a.
+\end{equation}
+If the quadratic has a zero, its $\alpha/2$ power is a nonnegative multiple of a translate of $|t|^\alpha$. This proves rank-one convexity of $\Psi^\alpha$. So a negative direction for $E_p$ requires $|D_i|>P/Q$ for some $i>1$, whence $s_{13}\to1$ since $|D_i|\le s_{13}$.
+
+Near $J$ the negative part of \eqref{eq:outerH} is at most $C\eta(\alpha-1)\norm H^2$. Indeed $D<0$ and $s_i$ and $D_i$ have opposite signs. Hence
+\[
+ P-QD-|Ps_i-QD_i|=(1-|s_i|)(P-Q|D_i|)\ge -(1-|s_i|)(Q-P),
+\]
+so there is no small denominator left. The first coefficient is at least $-(l-1)(Q-P)$ since $p\ge l$.
+
+For the positive contribution evaluate $a$ at $A=J$. Put $T=J^T H$. Multiplying on the left by $J^T$ changes at most the signs of the minors, so compute their slopes on $I+tT$. For a principal minor on $I$ the slope is $\sum_{i\in I}T_{ii}$. For a minor with one index replaced, the slope is $\pm T_{ij}$ for the unmatched row $i$ and column $j$. All other slopes vanish. In the mean over $I$, an index occurs with frequency $m/n$ and two distinct indices occur together with frequency $m(m-1)/(n(n-1))$. Each $T_{ij}$, $i\ne j$, occurs up to sign in $\binom{n-2}{m-1}$ slopes. Thus
+\begin{equation}\label{eq:reflection}
+ a(J,H)=\frac{m(n-m)\norm T^2+m(m-1)(\tr T)^2}{2n(n-1)}
+ =\frac7{52}\norm H^2+\frac3{26}(\tr T)^2.
+\end{equation}
+Consequently $a(A,H)\ge c_*\norm H^2$ with $c_*>0$ uniformly near $J$ by continuity and compactness of the unit rank-one directions.
+
+At simple spectra near $J$ we have $\Psi>0$ (all complementary sums zero would force all singular moduli equal by exchanging indices). As $A$ tends in signed diagonal frames to $J$ and $\alpha\downarrow1$, $\Psi^{\alpha-2}\to\infty$. After dividing by $\eta(\alpha-1)$ the lower bound from \eqref{eq:psicurv} therefore dominates the possible loss. This proves the lemma.
+\end{proof}

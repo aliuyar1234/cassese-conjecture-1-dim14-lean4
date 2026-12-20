@@ -1,0 +1,165 @@
+\section{A spectral Hessian test}\label{sec:seed}
+
+Divide the indices, in decreasing order of ordinary eigenvalues, into
+\[
+ A_+=\{1,2,3,4\},\qquad B=\{5,\ldots,10\},\qquad
+ A_-=\{11,12,13\},\qquad \{14\}.
+\]
+Write $a,b$ for the means on $A_+,A_-$ respectively. Use the coordinates
+\begin{equation}\label{eq:chart}
+ c=(a+b)/2,\quad r=(a-b)/2,\quad
+ u_i=(\lambda_i-c)/r\ (i\in B),\quad t=(b-\lambda_{14})/r,\quad z=1+t.
+\end{equation}
+Thus $r\ge0$, $r=0$ exactly on $\cU$, and for $r>0$ we have $|u_i|\le1$ and $t\ge0$. Under normalization $S\mapsto (S-cI)/r$ the first thirteen eigenvalues stay in a fixed bounded interval, and the last is $-z$. Indeed the two group means become $1,-1$, the smallest top entry is at least $-1$ and the largest bottom-group entry is at most $1$. More precisely,
+\[
+ 2r\le\lambda_1-\lambda_{13}\le 8r,
+\]
+since $4a\ge\lambda_1+3\lambda_{11}$ and $4b=\lambda_{11}+\lambda_{12}+\lambda_{13}+b\le3\lambda_{11}+\lambda_{13}$. In an ordered eigenframe put
+\[
+ L_z=\diag(1,\ldots,1,\sqrt z),\qquad |E|_z=\norm{L_z^{-1}E L_z^{-1}}.
+\]
+If the last eigenvalue is tied, all choices give comparable norms, since then $z$ is bounded.
+
+At simple points we use a \emph{lower Hessian} of a smooth spectral branch $P$: a quadratic form
+\[
+ \widehat{\D}^2 P[E,E]=\D^2 P[E,E]-2\sum_{i<j}\beta_{ij}E_{ij}^2,\qquad \beta_{ij}\ge0,
+\]
+in the eigenframe. We only discard nonnegative off-diagonal terms. This will also be legitimate on passing to the two singular frames, even for increments with no symmetry. A branch of a maximum is called active at a point if it attains the maximum there.
+
+\begin{proposition}\label{prop:seed}
+For all sufficiently large integers $\ell$, $k=14\ell$, there is a continuous spectral function $h$ on $\Sym_n$, positively homogeneous of degree $k$ and invariant under translations by $cI$. It vanishes on $\cU$ and is convex on symmetric rank-one lines. At simple spectra it is locally a maximum of two $C^2$ branches, and each active branch $P$ there admits a lower Hessian satisfying
+\begin{align}
+ |\widehat{\D}^j P(S)[E,\ldots,E]|&\le C r^{k-j} z^\ell |E|_z^j \qquad(0\le j\le 2),\label{eq:h-est}\\
+ \widehat{\D}^2 P(S)[vv^T,vv^T]&\ge c_* r^{k-2}z^\ell |vv^T|_z^2,\qquad c_*>0,\label{eq:h-pos}
+\end{align}
+where orders zero and one are unmodified. Moreover $h(S)>0$ for $z$ sufficiently large. There is $\varphi\in C_c^\infty(\R^n)$ with
+\begin{equation}\label{eq:h-neg}
+ \int_{\R^n} h(\D^2\varphi)\dd x<0.
+\end{equation}
+\end{proposition}
+
+All constants in these estimates may depend on the chosen $\ell$. The factor $z^\ell$ and the weighted norm allow us to leave the lowest eigenvalue free even very close to $\cU$.
+
+\subsection{The raw formula and the cubic}
+
+For $u\in[-1,1]^6$ set
+\begin{align*}
+ F_0(u)&=\left(3^{-12}+\sum u_i^{24}\right)^{1/12}-\frac35+\frac1{200}\sum u_i^2,\\
+ F(u,t)&=F_0(u)+\frac{k}{10}t+t^2+t^\ell\left(1+\frac1{1000}\sum u_i^2\right),\\
+ W&=r^{-2}\left(\sum_{i\in A_+}(\lambda_i-a)^2+\sum_{i\in A_-}(\lambda_i-b)^2\right),\\
+ H_0(S)&=r^k\big[F(u,t)+D_0 z^\ell W\big].
+\end{align*}
+Here $D_0>0$ will be fixed later. Put $H_0=0$ on $\cU$, which is continuous since $rz$ stays bounded on bounded sets. Denote by $\cK$ the set where the entries in each of $A_+$ and $A_-$ are tied. The penalty vanishes on this set. Crucially, the last eigenvalue need not be tied to $A_-$.
+
+The test uses a Cartan cubic divided by a radial power. For related tests in the theory of elliptic Hessian equations see \cite{NTV,NV}. We give the spectral calculation here. The quaternionic case has a useful multiplicity: we can set one of four low slots aside and still have a block of size three on which a traceless variance detects every nonzero rank-one increment.
+
+We first exhibit the negative test on $\cK$. Identify $\R^{14}$ isometrically with the traceless quaternionic Hermitian $3$ by $3$ matrices, with inner product $\operatorname{Re}\tr(XY)$. There are two free diagonal and twelve real off-diagonal coordinates. Real parts of traces are cyclic. The quaternionic unitary conjugations are isometries and diagonalize every such $X$: maximize $v^*Xv$ on the unit sphere, giving a right eigenvector with real eigenvalue, and repeat on its orthogonal complement. Up to such conjugation, $X$ of norm $\rho>0$ is
+\[
+ \sqrt{2/3}\,\rho\,\diag\big(\cos\theta,\cos(\theta-2\pi/3),\cos(\theta+2\pi/3)\big),\quad 0\le\theta\le\pi/3.
+\]
+The diagonal plane has ordinary polar coordinates $(\rho,\theta)$ with this parametrization. For $\gamma=1/\ell$ use
+\[
+ \Phi(X)=\sqrt6\,\operatorname{Re}\tr(X^3)\,\rho^{-1-\gamma}
+         =\rho^{2-\gamma}\cos(3\theta),\qquad \Phi(0)=0.
+\]
+We record the Hessian at $\rho=1$. Write $C=\cos(3\theta)$, $S_3=\sin(3\theta)$ and subtract $(2-\gamma)C I$ from the Hessian, which affects none of our coordinates except $c$. On the diagonal plane, in radial and tangential unit directions, the result is
+\begin{equation}\label{eq:polar}
+ M=\begin{pmatrix}-\gamma(2-\gamma)C&-3(1-\gamma)S_3\\-3(1-\gamma)S_3&-9C\end{pmatrix}.
+\end{equation}
+On the three off-diagonal quaternionic planes it has the scalars
+\[
+ -6\cos(\theta+2j\pi/3)-3C,\qquad j=0,\pm1,
+\]
+each four times. Indeed the second derivative of the cubic on a unit off-diagonal variation in positions $i,j$ is $3\sqrt6(X_{ii}+X_{jj})$. The radial multiplier contributes $-(1+\gamma)C$, and all distinct blocks have zero mixed terms by the trace formula.
+
+The smallest and largest off-diagonal scalars are also the extremes of the full shifted Hessian. For the smaller $A=-6v-3C$ with $v=\cos\theta\in[1/2,1]$, using $C=4v^3-3v$ gives
+\begin{align*}
+ M_{22}-A&=24v(1-v^2),\\
+ \det(M-AI)&=(1-v^2)\left[9(4v^2-1)(4v^2+1)+\gamma(2-\gamma)(48v^4+9)\right].
+\end{align*}
+This gives $M\ge AI$ by continuity, and $X\mapsto-X$ gives the other side. Consequently $\D^2\Phi\in\cK$, $t=0$, and
+\[
+ r(\theta)=3\sqrt3\,\sin(\theta+\pi/3).
+\]
+For comparison with the formal calculation, put $v=\sin(\theta-\pi/6)$ (a new variable). Then $|v|\le 1/2$, $C=4v^3-3v$, $r=\sqrt{27(1-v^2)}$ and $c=3v-3C$ after the shift. The middle off-diagonal scalar gives four copies of $-9v/r$ in $u$. The other two entries are the eigenvalues of $(M-cI)/r$. Their order in the six slots does not matter.
+
+The unique maximum of $r$ is at $\theta=\pi/6$. There $u$ consists of four zeros and $\pm(1-\gamma)/\sqrt3$, so
+\[
+ F_0(u)\le 3^{1/12}/3-3/5+1/300<-1/5.
+\]
+The sorted eigenvalues vary continuously in $(\theta,\gamma)$, including at $\gamma=0$. Hence there are $0<a_*<b_*<3\sqrt3$ such that $F_0(u)\le-1/10$ where $r>a_*$ for all large $\ell$. With $\sigma$ surface measure on the sphere $\Sigma$, the set $V=\{r>b_*\}$ is open, nonempty and independent of $\ell$. Indeed $\cos(3\theta)$ is the restriction of the cubic to $\Sigma$. Consequently
+\begin{equation}\label{eq:concentration}
+ \int_\Sigma H_0(\D^2\Phi)\dd\sigma
+ \le \sigma(\Sigma)\max|F_0|\,a_*^k-\tfrac1{10}\sigma(V)b_*^k < 0
+\end{equation}
+for all sufficiently large $\ell$. This estimate is independent of $D_0$.
+
+\subsection{Curvature near the two tied groups}\label{sec:tied}
+
+Here and in Section~\ref{sec:extension} we normalize $c=0$, $r=1$ at the point under consideration, \emph{not} while differentiating. All statements are uniform in $1\le z<\infty$. Compactness arguments use the normalized first thirteen eigenvalues and $1/z\in[0,1]$.
+
+For a function $P$ of ordered eigenvalues and simple spectrum the usual second derivative formula in the eigenframe is
+\begin{equation}\label{eq:symH}
+ \D^2 P[E,E]=\sum_{i,j} P_{ij} E_{ii}E_{jj}
+             +2\sum_{i<j}\frac{P_i-P_j}{\lambda_i-\lambda_j}E_{ij}^2.
+\end{equation}
+Indeed differentiating the eigenvector equation gives $\lambda_i'=E_{ii}$ and $\lambda_i''=2\sum_{j\ne i}E_{ij}^2/(\lambda_i-\lambda_j)$. We show that for large $\ell$ and a suitable $D_0$, at simple points with $W$ sufficiently small,
+\begin{equation}\label{eq:nearK}
+ \widehat{\D}^2 H_0[E,E]\ge c_1 z^\ell
+ \quad\text{if}\quad L_z^{-1} E L_z^{-1}=ww^T,\quad |w|=1.
+\end{equation}
+We first study the labelled formulas at $W=0$: they retain the specified index groups without sorting after differentiation. The divergent positive divided differences at a collision will be truncated from above to obtain a bounded continuous lower form.
+
+First consider only $r^k F$. On the six middle slots and the last slot, holding the other slots fixed, the diagonal part of \eqref{eq:symH} is the Hessian of $F$ in the increments $(E_{ii},-E_{14,14})$. The middle-middle divided differences are nonnegative since $F$ is convex and symmetric in $u$. The first term of $F_0$ is the square of a $24$-norm with one coordinate fixed. In particular $\D^2 F_0\ge I/100$ and $|(F_0)_i|\le 2.01$. Put $e=1/1000$. For nonzero denominators the divided differences involving a middle and the last slot satisfy
+\[
+ \frac{F_i+F_t}{1+t+u_i}\ge -2e t^{\ell-1},
+\]
+since $k/10>2.01$ and $1+t+u_i\ge t$. For $E=vv^T$ supported on the free slots, put $X=(\sum_{i\in B}v_i^4)^{1/2}$, $Y=v_{14}^2$. The resulting lower bound is
+\begin{equation}\label{eq:free}
+ (1/100+2e t^\ell)X^2+(2+\ell(\ell-1)t^{\ell-2})Y^2
+     -4e(\ell+1)\sqrt6\,t^{\ell-1}XY.
+\end{equation}
+For $\ell\ge4$ the last term in absolute value is at most $e t^\ell X^2+\ell(\ell-1)t^{\ell-2}Y^2/2$ by squaring the coefficient comparison. Thus \eqref{eq:free} dominates a positive constant times $z^\ell(X^2+Y^2/z^2)$.
+
+Second, limits to intergroup collisions give \emph{positive} numerator jumps in \eqref{eq:symH}. On $\cK$, the first derivatives of the penalty vanish. The derivatives in a top and a bottom-group slot are respectively $P_+/4$ and $P_-/3$, where
+\begin{align*}
+ 2P_+ &= kF-\sum_i (1+u_i)F_i-tF_t,\\
+ 2P_- &=-kF+\sum_i (u_i-1)F_i+(t+2)F_t.
+\end{align*}
+The strict inequalities needed at collisions are
+\begin{equation}\label{eq:collisions}
+ P_+/4>F_i\quad (u_i=1),\qquad F_i>P_-/3\quad (u_i=-1),\qquad
+ P_-/3>-F_t\quad(t=0).
+\end{equation}
+For clarity, $F_0\le 0.65$ everywhere and $F_0\ge 0.4$ at either edge. Put $T=t^\ell$, $C=1+e\sum u_i^2\in[1,1.006]$, and $D=2.01+0.002 T$, so $|F_i|\le D$. For $\ell\ge100$ at either edge we have
+\[
+ \begin{aligned}
+ kF-(t+2)F_t
+ &= k(F_0-0.2)+((k-1)k/10-4)t+(k-2)t^2\\
+ &\qquad+\big[(k-\ell)T-2\ell t^{\ell-1}\big]C\\
+ &\ge (2.8-2.012)\ell+11\ell T>20D,
+ \end{aligned}
+\]
+using $t^{\ell-1}\le1+T$. This pays for $12D$ in the sum of derivatives and $8D$ or $6D$ at the boundary. At $t=0$, $2P_-+6F_t\ge k(0.8-0.65)-12\cdot2.01>0$. These estimates give strict margins in \eqref{eq:collisions} even after division by $z^\ell$, for large fixed $\ell$. An upper neighbor also tied to the last slot is covered by adding the last two inequalities.
+
+Finally, write $E=L_z Q L_z$ in \eqref{eq:symH} for $H_0$ and divide by $z^\ell$. To see continuity of the labelled diagonal Hessian up to $1/z=0$, freeze $\omega=1/z$ at the base point. Vary the first thirteen slots directly and the last as $\lambda'_{14}=z y$, with $y$ near $-1$. Use primes for coordinates at the varied point and put $T'=(\omega b'-y)/r'=\omega t'$. Then
+\[
+ \frac{H_0(\lambda')}{z^\ell}=(r')^k\left[
+ \omega^\ell F_0(u')+\tfrac{k}{10}\omega^{\ell-1}T'+\omega^{\ell-2}(T')^2
+ +(T')^\ell\big(1+e\sum_i (u_i')^2\big)+D_0(\omega+T')^\ell W'\right].
+\]
+This is smooth through $\omega=0$ since $r'$ remains near one. It gives exactly the weighted derivatives in the diagonal directions. Within-group divided differences also extend continuously by smooth symmetry: the numerator vanishes when the two entries agree, so one may integrate its derivative in their difference. For indices in different groups replace the coefficient of $2Q_{ij}^2$ by
+\[
+ \min\left\{1,\frac{(L_z)_{ii}^2(L_z)_{jj}^2}{z^\ell}
+       \frac{(H_0)_i-(H_0)_j}{\lambda_i-\lambda_j}\right\}.
+\]
+These lower bounds extend continuously near the compactified tied set. At collisions use \eqref{eq:collisions}, setting the minimum to one there; for pairs involving the last slot as $z\to\infty$ the extra weight $z$ cancels the denominator of order $z$. In truncating a middle-last coefficient its negative-part bound used in \eqref{eq:free} is unchanged.
+
+On the tied set the contribution of the penalty to this lower quadratic form is exactly
+\[
+ 2D_0\big(\norm{\dev Q_{A_+A_+}}^2+\norm{\dev Q_{A_-A_-}}^2\big),
+ \qquad \dev V=V-\frac{\tr V}{\dim V}I
+\]
+where $\dim V$ denotes the block size. This follows by differentiating the two within-block variances; no intergroup first-derivative difference changes there. For $Q=ww^T$ this term divided by $2D_0$ is $\tfrac34|w_{A_+}|^4+\tfrac23|w_{A_-}|^4$. On its zero set the free-slot estimate is strictly positive for $|w|=1$. Compactness first gives a finite $D_0$ making the lower form strictly positive on all these directions on the tied set, then gives \eqref{eq:nearK}. Directly from the labelled first derivatives we also have $|\D H_0[E]|\le C z^\ell |E|_z$ at simple spectra.
+
+\input{extension}

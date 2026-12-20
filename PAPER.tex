@@ -1,0 +1,130 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,letterpaper]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{RGB}{19,67,103}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+  pdftitle={A counterexample to Cassese's Conjecture 1},
+  pdfauthor={Ali Uyar}]{hyperref}
+\usepackage{bookmark}
+\emergencystretch=2em
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dev}{\operatorname{dev}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\D}{\mathrm D}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cG}{\widetilde G}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+
+\title{\textbf{A counterexample to Cassese's Conjecture 1}\\[4pt]
+\large Isotropic rank-one convexity and the zero-boundary test in dimension fourteen}
+\author{Ali Uyar\\
+\small Independent Researcher, Austria\\
+\small \href{https://orcid.org/0009-0005-7490-8446}{ORCID 0009-0005-7490-8446}
+\quad $\cdot$ \quad \href{https://aliuyar.dev/math/cassese-isotropic-morrey-dim14/}{aliuyar.dev}}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For some $\eps>0$ and every $7<p<7+\eps$ we construct a $p$-homogeneous rank-one convex integrand on real $14$ by $14$ matrices, invariant under independent left and right rotations, that fails quasiconvexity at zero. The endpoint $p=7$ satisfies the conjecture. We first build a function of the eigenvalues of a Hessian, unchanged by adding scalar matrices. A test based on Cartan's cubic on traceless quaternionic Hermitian $3$ by $3$ matrices gives a negative integral. An average over complementary products of singular values transfers the example to full gradients. Leaving the lowest eigenvalue free makes the perturbation vanish on an entire segment, giving exact radial cancellation at zero.
+\end{abstract}
+\noindent\small\textbf{MSC 2020.} 49J45, 26B25. \quad
+\textbf{Keywords.} Morrey's problem, rank-one convexity, quasiconvexity, isotropic integrands, Cartan cubic.\par
+\noindent\textbf{Preprint and Lean sources.} \href{https://doi.org/10.5281/zenodo.25442119}{doi:\nolinkurl{10.5281/zenodo.25442119}} \quad $\cdot$ \quad \href{https://github.com/aliuyar1234/cassese-conjecture-1-dim14-lean4}{Lean 4 sources and verification}.\par
+\noindent\textbf{Status.} Lean 4.37.0 verifies Theorem~\ref{thm:main} and Lemma~\ref{lem:threshold} unconditionally, including all local estimates, using only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (Section~\ref{sec:lean}). Independent human peer review is pending.\par\normalsize
+
+\section{Statement and plan}
+
+\begin{theorem}\label{thm:main}
+Put $n=14$. There is an $\eps>0$ such that for every $p\in(7,7+\eps)$ there is a continuous rank-one convex function $f_p:\R^{n\times n}\to\R$ such that
+\[
+ f_p(tA)=|t|^p f_p(A),\qquad f_p(UAV)=f_p(A)
+ \quad(t\in\R,\ U,V\in\SO(n)),
+\]
+and a Lipschitz map $u:[0,1]^n\to\R^n$, zero on the boundary, with
+\[\int_{[0,1]^n} f_p(\D u)\dd x<0.\]
+\end{theorem}
+
+Since $f_p(0)=0$, this disproves \cite[\S8, Conjecture 1, p.~26]{Cassese}. The proof does not give a numerical value of $\eps$. The two rotations are independent. Conjugation and transposition alone, as in \cite[Theorem 1.4]{Cassese}, do not give these symmetries. The Hessian example in \cite[Corollary 6.1]{Cassese} inserts a fixed reflection in half the coordinates and need not be spectral. Conti, Dolzmann and Dondl \cite{CDD} obtain left invariance with failure at the identity and explicitly distinguish this from isotropy.
+
+For $2\times2$ matrices Vu-Le \cite[Theorem A]{VuLe} gives a positive result even at every base point, using planar theory including \cite{Agazzi}. We record an elementary constraint in every dimension. It explains the choice of exponent and of the exact value on reflections.
+
+\begin{lemma}\label{lem:threshold}
+Under the hypotheses of the question in dimension $d$, if $J$ changes the sign of one coordinate, then
+\[
+ f(JA)\ge (1-2p/d)f(A).
+\]
+In particular $f\ge0$ if $d$ is odd or $p\le d/2$.
+\end{lemma}
+\begin{proof}
+Multiply each row of $A$ by $t\in[0,1]$. The resulting expression for $f$ is convex separately in the row multipliers. Interpolate one row at a time between $1$ and $-1$, with weights $(1+t)/2$ and $(1-t)/2$. Every even number of sign changes gives $f(A)$ and every odd number gives $f(JA)$ by left invariance. The two total weights sum to one and differ by $t^d$. Hence
+\[
+ 2t^p f(A)\le f(A)+f(JA)+t^d(f(A)-f(JA)).
+\]
+There is equality at $1$, so the left derivative of the left side there is at least that of the right side. This proves the bound. In odd dimension $-J\in\SO(d)$ and $f$ is even, so $f(JA)=f(A)$. For $p\le d/2$, applying the bound twice gives $f(A)\ge(1-2p/d)^2 f(A)$, which also suffices.
+\end{proof}
+
+Here and below $I$ is an identity matrix, $J=\diag(1,\ldots,1,-1)$ and $m=n/2=7$. On full matrices we use the signed singular values
+\begin{equation}\label{eq:sv}
+ s_1\ge\cdots\ge s_{n-1}\ge |s_n|,\qquad \prod_i s_i=\det A.
+\end{equation}
+They determine the $\SO(n)\times\SO(n)$ orbit, by the singular value decomposition with the signs of the two frames adjusted in their last columns. On symmetric matrices we also use decreasing \emph{ordinary} eigenvalues $\lambda_1\ge\cdots\ge\lambda_n$, with no restriction on signs. Matrix norms without a subscript are Euclidean (Frobenius).
+
+The proof has four parts.
+\begin{enumerate}
+\item Construct a spectral function $h$ on $\Sym_n$, invariant under $S\mapsto S+cI$, with a compactly supported test $\varphi$ for which $\int h(\D^2\varphi)<0$. At simple spectra its active branches have strictly positive curvature on nonzero $vv^T$. The function vanishes on $\cU=\{cI-vv^T\}$.
+\item Use complementary products of the $s_i$ to construct a rank-one convex background $G_p$. At $p=m$ it is a null Lagrangian on positive definite symmetric gradients. Along $\diag(1,\ldots,1,t)$, $-1\le t\le1$, it is affine for all our $p$.
+\item Near this segment insert the spectral perturbation, now evaluated on the $s_i$ and made homogeneous of degree $p$. A second function takes over away from the segment. The curvature estimates in this part distinguish the symmetric and skew parts of each rank-one increment.
+\item The Hessian test gives a strict improvement over $f_p(I)$. Inserting this test into a ball and using inversion outside the ball transfers the strict inequality to the zero boundary condition.
+\end{enumerate}
+
+\paragraph{Generic lines.}
+Call a symmetric matrix simple if its eigenvalues are distinct, and a full matrix simple if its singular \emph{moduli} are distinct. We will check convexity on full matrix lines consisting entirely of simple points. The following elementary fact also covers lines crossing determinant zero.
+
+\begin{lemma}\label{lem:generic}
+For fixed rank-one $H$, the matrices $A$ such that $A+tH$ is simple for every $t\in\R$ form a dense set.
+\end{lemma}
+\begin{proof}
+Use a unit vector spanning the image of $H$ as last output axis. The top $n-1$ rows $C$ of $A+tH$ are constant. By a small perturbation make $A$ invertible, so $C^TC$ has just one zero eigenvalue. In an orthonormal eigenbasis for it, multiply column $i$ of $A$ by $1+i\eps$ for small $\eps>0$. This makes the diagonal entries $d_i$ of $C^TC$ distinct. By perturbing just the last row of $A$, assume its coordinates $a_i$ are all nonzero. Further scale this row by $r>1$ close to one. The Gram matrix along the line is now
+\[
+ \diag(d_i)+zz^T,\qquad z=ra+tb,
+\]
+where $b$ is the last row of $H$ in these coordinates. An eigenvector $x$ of eigenvalue $\mu$ satisfies $(\mu-d_j)x_j=z_j(z^Tx)$. If $\mu$ is not a $d_i$ this determines $x$ up to scale. If $\mu=d_i$, an eigenspace of dimension at least two must contain an $x$ with $z^Tx\ne0$, since the vectors with $z^Tx=0$ are supported on slot $i$. Thus
+\[
+ z_i=0,\qquad 1=\sum_{j\ne i}\frac{z_j^2}{d_i-d_j}.
+\]
+The first condition requires $b_i\ne0$ and $t=-ra_i/b_i$. The right hand side in the second condition is then a fixed multiple of $r^2$. Avoiding finitely many $r$ suffices.
+\end{proof}
+
+\input{seed}
+\input{background}
+\input{lift}
+\input{audit}
+
+\paragraph{Provenance.}
+An AI coding agent operated by Ali Uyar assisted with the mathematical argument, Lean~4 formalization, verification, and exposition. The inspiration for the test is Cartan's cubic; the complementary-product background uses the scalar Burkholder formula. Neither a higher-dimensional quasiconvexity assertion for that formula nor an implication from conjugation invariance to isotropy is used. Independent human peer review is pending.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{Agazzi} A. Agazzi et al., \emph{Sharp higher integrability theory, Part I: the $L^p$-norm of the Beurling--Ahlfors transform}, \href{https://arxiv.org/abs/2609.28311v2}{arXiv:2609.28311v2} (2026).
+\bibitem{Cassese} G. Cassese, \emph{A solution to Morrey's problem in $\R^{2\times m}$}, \href{https://arxiv.org/abs/2608.03488v3}{arXiv:2608.03488v3} (2026).
+\bibitem{CDD} S. Conti, G. Dolzmann and P. Dondl, \emph{A frame-indifferent rank-one convex function in three dimensions which is not quasiconvex}, \href{https://arxiv.org/abs/2610.31886}{arXiv:2610.31886} (2026).
+\bibitem{GK} A. Guerra and J. Kristensen, \emph{Automatic quasiconvexity of homogeneous isotropic rank-one convex integrands}, Arch. Ration. Mech. Anal. \textbf{245} (2022), 479--500. \href{https://arxiv.org/abs/2112.10563}{arXiv:2112.10563}.
+\bibitem{NTV} N. Nadirashvili, V. Tkachev and S. Vl\u{a}du\c{t}, \emph{Non-classical solution to Hessian equation from Cartan isoparametric cubic}, \href{https://arxiv.org/abs/1111.0329}{arXiv:1111.0329} (2011).
+\bibitem{NV} N. Nadirashvili and S. Vl\u{a}du\c{t}, \emph{Singular solutions of Hessian elliptic equations in five dimensions}, \href{https://arxiv.org/abs/1211.5812}{arXiv:1211.5812} (2012).
+\bibitem{VuLe} T.-A. Vu-Le, \emph{Morrey's problem for homogeneous isotropic integrands in the plane}, \href{https://github.com/vltanh/lean4-morrey/tree/a7a9a583ad05f36ca7b6db2ac22f9f4434e4ee6f/docs/HomogeneousIsotropic}{lean4-morrey at a7a9a58, paper and Lean sources} (2026).
+\end{thebibliography}
+\end{document}

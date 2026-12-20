@@ -1,0 +1,73 @@
+\subsection{An explicit extension off the tied groups}\label{sec:extension}
+
+The ordered formula may have bad collisions far from $\cK$. We keep it exactly on $\cK$ but let another branch take over away from $\cK$. The following scalar, also needed later, tracks the first thirteen entries rather than the last:
+\begin{equation}\label{eq:d}
+ d(S)=\bar\lambda+\frac{\norm{\dev S}}{\sqrt{182}},\qquad
+ \bar\lambda=\tr S/14,\qquad Z(S)=\sum_{i=1}^{14}\big[13(\lambda_i-d(S))_+\big]^k .
+\end{equation}
+Here $(x)_+=\max(x,0)$. Both functions are continuous. Adding a scalar to all entries adds it to $d$ and leaves $Z$ unchanged. We have
+\begin{equation}\label{eq:d-gap}
+ \frac{r}{13}\le\lambda_1-d\le C r,\qquad Z\ge r^k.
+\end{equation}
+Indeed put $t_i=\lambda_1-\lambda_i$, $T=\sum_i t_i$. Then
+\[
+ (\lambda_1-d)\left(T/14+\norm{\dev S}/\sqrt{182}\right)
+ =\frac{T^2-\sum_i t_i^2}{182}\ge\frac{T(T-t_{14})}{182}.
+\]
+For $T>0$ this gives $\lambda_1\ge d$ and the second factor is at most $2T/14$. Use $T-t_{14}\ge \lambda_1-\lambda_{13}\ge 2r$. For the upper bound, $\lambda_1-d\le T/14$ when $z$ is bounded and $r>0$. For arbitrary $z$, write $\mu$ for the mean of the first thirteen eigenvalues and $V=\sum_{i<14}(\lambda_i-\mu)^2$. Then
+\[
+ d=\mu+\frac{\sqrt{(\mu-\lambda_{14})^2+14V/13}-(\mu-\lambda_{14})}{14}\ge\mu.
+\]
+In particular $d=\lambda_1$ on $\cU$.
+
+At simple points we have
+\begin{equation}\label{eq:scale}
+ |\D^j d(S)[E,\ldots,E]|\le C r^{1-j}|E|_z^j\quad(j=1,2),\qquad
+ |\D^j Z(S)[E,\ldots,E]|\le C r^{k-j}|E|_z^j\quad(j=0,1,2).
+\end{equation}
+Here is the uniformity argument. Take $c=0,r=1$. For bounded $z$ use compactness, since $\norm{\dev S}$ is bounded away from zero and both formulas are symmetric $C^2$ functions of the eigenvalues. A within-block divided difference of first derivatives in \eqref{eq:symH} is bounded by a second-derivative bound along the segment swapping the two entries, locally at a tie. For $z$ large set $\lambda_{14}=-z h_0$ with $h_0$ near one. Rationalizing the preceding square-root difference shows it is smooth in the bounded first thirteen entries, $h_0$ and $1/z$ through $1/z=0$. The last positive part in $Z$ is zero here. Thus labelled first and second partials are bounded with a weight $z$ for each last derivative. In \eqref{eq:symH} divided differences among the first thirteen entries are bounded by symmetry, and ones involving the last entry are $O(1/z)$. Rescaling yields \eqref{eq:scale}.
+
+\paragraph{Gap penalties.}
+For $j\in\mathcal J=\{1,2,3,11,12\}$ set
+\[
+ M_j(S)=\max_{\lambda_{j+1}\le x\le\lambda_j}(-1)^j\det(xI-S),\qquad
+ W_*(S)=\sum_{j\in\mathcal J}M_j(S)^\ell.
+\]
+These maxima are continuous (parametrize each gap by the unit interval), invariant under scalar translations, and of degree $14$. They vanish on $\cK$. In an open gap of length $g=\lambda_j-\lambda_{j+1}>0$, let $P(x)=(-1)^j\det(xI-S)$. Its log is strictly concave with derivative $\sum_i(x-\lambda_i)^{-1}$, so the unique maximizer $x_*$ is smooth in $S$ by the implicit function theorem. Set $R_x=(xI-S)^{-1}$ and $D=\tr(R_{x_*}^2)>0$. On $S+\tau vv^T$ the signed determinant is
+\[
+ P(x)(1-\tau v^T R_x v).
+\]
+At $(x_*,0)$ the second $x$ derivative is $-P(x_*)D$ and the mixed derivative is $P(x_*)v^T R_{x_*}^2 v$. Differentiating the stationarity equation gives $x_*'=v^T R_{x_*}^2 v/D$. Thus
+\begin{equation}\label{eq:wall}
+ \frac{\D^2 (M_j^\ell)[vv^T,vv^T]}{\ell M_j^\ell}
+  =(\ell-1)(v^T R_{x_*}v)^2+\frac{(v^T R_{x_*}^2 v)^2}{D}.
+\end{equation}
+In particular the curvatures are nonnegative.
+
+Still with $c=0,r=1$, $x_*$ is bounded and its distances to both gap endpoints are at least $g/(n+1)$, by balancing the two signs in the log derivative. Consequently $M_j\le Czg^2$, $D\ge 1/g^2$ and $\norm{L_z R_{x_*}L_z}\le C/g$ (the last entry of $R_{x_*}$ is $O(1/z)$ for large $z$). For $|E|_z=1$ the first and second directional derivatives of $\log P$ at fixed $x_*$ are $-\tr(R_{x_*}E)$ and $-\tr(R_{x_*}E R_{x_*}E)$, bounded by $C/g,C/g^2$. Its mixed derivative $\tr(R_{x_*}^2 E)$ is bounded by $C/g^2$. Maximization adds just the square of the mixed derivative divided by $D$ to the second derivative of the log. Thus the derivatives of orders $i=0,1,2$ of $M_j^\ell$ in these weighted directions are bounded by $C z^\ell g^{2\ell-i}$. This proves \eqref{eq:h-est} with no truncation for each penalty, uniformly even as gaps close.
+
+When $g$ is bounded below by a positive constant, $M_j/z$ is bounded below by evaluating at the midpoint. The right side of \eqref{eq:wall} is also uniformly bounded below by a positive constant for $|vv^T|_z=1$. For bounded $z$ use compactness and the second square. For $z\to\infty$ write $v=L_z w$ with $|w|=1$. The second square stays positive in the limit if any of the first thirteen components of $w$ stays nonzero along a converging subsequence. Otherwise $v^T R_{x_*}v\to1$, so the first square suffices.
+
+\paragraph{Two constants with different roles.}
+Choose $\ell$ large enough for the spherical sign and all preceding strict inequalities, then $D_0$ as above. Set
+\begin{equation}\label{eq:h}
+ h=C_1 W_*+\max\{H_0,\ C_0 W_*-Z\}.
+\end{equation}
+Fix $\delta>0$ so small that \eqref{eq:nearK} holds for $W<\delta$. On $W\ge\delta$ one of the five gaps is bounded below in our normalization. Hence $W_*/z^\ell$ is bounded below by a positive constant, whereas $(H_0+Z)/z^\ell$ is bounded above. Choose $C_0>0$ so that only the second branch can be active there.
+
+Conversely $(H_0+Z)/z^\ell$ is uniformly positive: its numerator is at least $2/5+t^\ell$ by \eqref{eq:d-gap}. Also $W_*/z^\ell$ tends uniformly to zero as $W\to0$, by the gap upper bound. Thus, for this fixed $C_0$, activity of the second branch requires $W\ge\delta'$ for some $\delta'>0$. On that set \eqref{eq:wall} gives $\D^2 W_*[vv^T,vv^T]\ge c' z^\ell |vv^T|_z^2$. Choose $C_1>0$ large enough to dominate the entire possible loss from $-Z$ in \eqref{eq:scale}, with a strict margin. Adding $C_1 W_*$ to the first branch only improves its lower curvature. This proves \eqref{eq:h-est} and \eqref{eq:h-pos} by rescaling. Both branches are continuous at $r=0$ and their maximum is zero there. Also $h\ge H_0>0$ for large $z$.
+
+For completeness, for fixed $v\ne0$ approximate any symmetric $S$ by simple symmetric matrices for which $v$ has no zero component in the eigenframe. This is possible by perturbing the eigenvalues and rotating the frame slightly. For each approximant, the whole line $S+\tau vv^T$ is simple: a multiple eigenspace would contain an eigenvector orthogonal to $v$, hence an eigenvector of $S$ orthogonal to $v$. At every point of such a line an active branch touches from below and has positive second derivative by \eqref{eq:h-pos}. The chord argument in Section~\ref{sec:glue} gives convexity. Continuity then gives convexity on all symmetric rank-one lines.
+
+\subsection{A compact test}
+
+On $\cK$, $h=H_0$ exactly. Hence \eqref{eq:concentration} applies without any approximation. We have $\D^2\Phi(\rho X)=\rho^{-\gamma}\D^2\Phi(X)$ for $X\ne0$, $\rho>0$ and $\gamma k=n$. Choose a smooth cutoff $\zeta$ equal to one up to radius $5/4$ and zero from radius $7/4$ on. For $L>2$ set
+\[
+ \varphi_L(x)=\big[\zeta(x/L)-\zeta(x)\big]\Phi(x).
+\]
+This is smooth and compactly supported. Up to radius $2$ it is independent of $L$. Beyond radius $L$ it equals $L^{2-\gamma}(\zeta\Phi)(x/L)$, so the Hessian energy there is also independent of $L$ by $n=\gamma k$. The unchanged annulus therefore gives
+\[
+ \int_{\R^n} h(\D^2\varphi_L)\dd x=O(1)+
+ \log(L/2)\int_{\Sigma} h(\D^2\Phi)\dd\sigma.
+\]
+The spherical integral is strictly negative. A sufficiently large finite $L$ gives \eqref{eq:h-neg}. This proves Proposition~\ref{prop:seed}.
